@@ -55,10 +55,16 @@
 xcode-select --install            # 已经装过可以跳过
 git clone https://github.com/kev-ye/clawd.git
 cd clawd
+./scripts/setup-signing.sh        # 可选，只需一次：见下方提示
 ./scripts/build.sh                # 生成 build/Clawd.app（通用二进制）
 cp -R build/Clawd.app /Applications/
 open /Applications/Clawd.app
 ```
+
+> **小技巧：只授权一次。** 默认每次编译用的是临时签名，macOS 会把每次重新编译出来的 app 当成新 app，
+> 得重新授权辅助功能。运行 `./scripts/setup-signing.sh` 会在登录钥匙串里生成一个自签名的代码签名证书
+>（「Clawd Local Signing」），之后 `build.sh` 都用它签名，签名身份不变，授权一次就一直有效。
+> 只影响你自己的 Mac，不需要 Apple 开发者账号。
 
 ### 授权键盘监听（两种方法都要）
 
@@ -69,7 +75,7 @@ Clawd 需要 **辅助功能** 权限才能看到你的按键——这是 macOS �
 2. 打开 **Clawd** 的开关。
 3. 不用重启——Clawd 会说「权限到位，开工！」，然后就开始跟着你打字了。
 
-> **更新或重新编译之后**，macOS 会把新版本当成另一个 app。
+> **更新之后，或者没按上面的小技巧设置签名就重新编译之后**，macOS 会把新版本当成另一个 app。
 > 如果 Clawd 不再跟着你打字，在辅助功能列表里用「–」删掉 Clawd，再用「+」重新添加 `/Applications/Clawd.app`。
 
 ### 开机自启（可选）

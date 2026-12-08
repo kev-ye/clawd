@@ -25,6 +25,14 @@ fi
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp -R web "$APP/Contents/Resources/web"
 cp Info.plist "$APP/Contents/Info.plist"
-codesign --force --sign - "$APP" 2>/dev/null
+# 签名：钥匙串里有「Clawd Local Signing」（scripts/setup-signing.sh 生成）就用它，
+# 签名身份固定，辅助功能权限授权一次就一直有效；没有就退回临时签名（每次编译都要重新授权）
+SIGN_ID="Clawd Local Signing"
+if security find-identity -p codesigning 2>/dev/null | grep -q "\"$SIGN_ID\""; then
+  codesign --force --sign "$SIGN_ID" "$APP"
+else
+  codesign --force --sign - "$APP"
+  echo "  提示：运行 ./scripts/setup-signing.sh 可以避免每次编译后都要重新授权"
+fi
 
 echo "✓ $APP"

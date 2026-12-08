@@ -54,10 +54,17 @@ You only need Apple's Command Line Tools (no full Xcode):
 xcode-select --install            # skip if already installed
 git clone https://github.com/kev-ye/clawd.git
 cd clawd
+./scripts/setup-signing.sh        # optional, once: see the tip below
 ./scripts/build.sh                # builds build/Clawd.app (universal)
 cp -R build/Clawd.app /Applications/
 open /Applications/Clawd.app
 ```
+
+> **Tip – grant permission only once.** By default each build is signed ad hoc, so macOS treats every rebuild
+> as a new app and you have to grant Accessibility again. `./scripts/setup-signing.sh` creates a self-signed
+> code-signing certificate ("Clawd Local Signing") in your login keychain; `build.sh` then signs with it, the
+> signing identity stays the same across builds, and the permission sticks. It only affects your own Mac and
+> needs no Apple Developer account.
 
 ### Allow keyboard access (both options)
 
@@ -69,7 +76,7 @@ lets an app follow typing in other apps.
 2. Turn on **Clawd**.
 3. No restart needed — Clawd says *"Access granted, let's go!"* and starts typing along.
 
-> **After updating or rebuilding**, macOS treats the new build as a different app.
+> **After updating, or rebuilding without the signing tip above**, macOS treats the new build as a different app.
 > If Clawd stops following your typing, remove Clawd from the Accessibility list with **–**,
 > then add `/Applications/Clawd.app` again with **+**.
 
