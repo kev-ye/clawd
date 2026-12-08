@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Clawd</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bubble"></div>
+<!-- Clawd 的像素都由 clawd.js 生成；这里只放容器、键盘和鼠标 -->
+<svg id="stage" viewBox="0 0 320 340" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <defs>
+    <radialGradient id="shadowGrad">
+      <stop offset="0" stop-color="#000" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(0,40)">
+    <ellipse class="shadow" cx="160" cy="291" rx="136" ry="9" fill="url(#shadowGrad)" shape-rendering="auto"/>
+
+    <g id="clawd">
+      <path id="legs" class="px-body"/>
+      <path id="body" class="px-body"/>
+      <path id="blush" class="px-blush"/>
+      <path id="eyes" class="px-eye"/>
+    </g>
+
+    <g id="keyboard" shape-rendering="auto">
+      <g id="kbBody">
+        <path class="kb-front" d="M45 289 L251 289 L250 296 L46 296 Z"/>
+        <path class="kb-plate" d="M67.5 236 L228.5 236 L251 289 L45 289 Z"/>
+      </g>
+      <g id="keys"></g>
+      <text id="combo" x="304" y="232" text-anchor="end"></text>
+    </g>
+
+    <g id="mouseProp" shape-rendering="auto">
+      <ellipse class="mouse-shadow" cx="277" cy="287.5" rx="16" ry="3.2"/>
+      <g id="mouseBody">
+        <path class="mouse-shell" d="M276 246 C 287 246, 290 258, 290 268 C 290 280, 284 286, 276 286 C 268 286, 262 280, 262 268 C 262 258, 265 246, 276 246 Z"/>
+        <path id="mbL" class="mouse-btn" d="M276 246.6 C 268 246.6, 264.2 254, 263.2 263 Q 269.5 265, 276 265 Z"/>
+        <path id="mbR" class="mouse-btn" d="M276 246.6 C 284 246.6, 287.8 254, 288.8 263 Q 282.5 265, 276 265 Z"/>
+        <path class="mouse-line" d="M276 247 L276 265 M263.2 263 Q276 266.4 288.8 263"/>
+        <rect class="mouse-wheel" x="274.3" y="251" width="3.4" height="6.5" rx="1.7"/>
+      </g>
+    </g>
+
+    <!-- 手画在键盘和鼠标前面：敲键、握鼠标时盖在上面 -->
+    <path id="arms" class="px-body"/>
+    <path id="anger" class="px-anger"/>
+    <g id="particles"></g>
+  </g>
+</svg>
+<script src="clawd.js"></script>
+</body>
+</html>
